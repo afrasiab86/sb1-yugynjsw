@@ -1,0 +1,27 @@
+# Netlify configuration for Lawsyde
+[build]
+  command = "npm install && npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# Domain redirects - www to non-www
+[[redirects]]
+  from = "https://www.lawsyde.com/*"
+  to = "https://lawsyde.com/:splat"
+  status = 301
+  force = true
+
+# SPA routing - handle client-side routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[functions]
+  node_bundler = "esbuild"
+
+[functions.environment]
+  NODE_VERSION = "18"
